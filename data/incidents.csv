@@ -1,0 +1,15 @@
+incidentId,animalType,condition,location,numberOfAnimals,immediateDanger,specialRequirements,reporterContact,priorityScore,priorityLevel,status,assignedTeamId
+INC-001,bird,injured,Galle Road Colombo 03,2,yes,animal carrier,0771112233,88,CRITICAL,ASSIGNED,T004
+INC-002,mammal,trapped,Ragama Drain Lane,1,yes,net;animal carrier,0712223344,79,CRITICAL,REPORTED,
+INC-003,reptile,displaced,Kandy Lake Garden,1,no,snake tongs,0763334455,24,LOW,PENDING_ASSIGNMENT,
+INC-004,mammal,injured,Viharamahadevi Park Colombo,3,no,animal carrier,0714445566,57,HIGH,REPORTED,
+INC-005,bird,abandoned,Matara School Lane,4,no,none,0725556677,41,MEDIUM,COMPLETED,T001
+INC-006,mammal,trapped,Rooftop Dehiwala,1,yes,climbing equipment;animal carrier,0777778899,79,CRITICAL,IN_PROGRESS,T001
+INC-007,bird,injured,Colombo Fort Railway Station,1,yes,animal carrier,0771234000,84,CRITICAL,REPORTED,
+INC-008,mammal,trapped,Nugegoda Canal Road,2,yes,net;animal carrier,0712340000,83,CRITICAL,REPORTED,
+INC-009,reptile,trapped,Gampaha Garden,1,no,snake tongs,0763450000,44,MEDIUM,REPORTED,
+INC-010,mammal,displaced,Wattala Market,3,no,none,0772220000,32,MEDIUM,REPORTED,
+INC-011,bird,injured,Colombo Fort Railway Station,1,yes,animal carrier,0771234000,84,CRITICAL,REPORTED,
+INC-012,mammal,trapped,Nugegoda Canal Road,2,yes,net;animal carrier,0712340000,83,CRITICAL,REPORTED,
+INC-013,reptile,trapped,Gampaha Garden,1,no,snake tongs,0763450000,44,MEDIUM,REPORTED,
+INC-014,mammal,displaced,Wattala Market,3,no,none,0772220000,32,MEDIUM,REPORTED,
