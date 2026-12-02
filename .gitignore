@@ -1,0 +1,13 @@
+# compiled files and temporary files
+out/
+test-data/
+sources.txt
+*.class
+.DS_Store
+
+# IDE settings (IntelliJ)
+.idea/
+*.iml
+
+# generated report
+data/rescue_report.txt
