@@ -1,0 +1,6 @@
+teamId,members,animalCategories,skills,equipment,status,maxIncidents,serviceAreas
+T001,M1:Nimal Perera:0771234567:Team Leader;M2:Kasun Silva:0712345678:Rescuer,bird;mammal,first aid;trapped rescue;relocation,E1:Rope set:climbing equipment;E2:Pet carrier:animal carrier;E3:Rescue net:net,AVAILABLE,3,colombo;dehiwala
+T002,M1:Dilani Fernando:0723456789:Team Leader,reptile;amphibian,first aid;relocation;animal care,E1:Snake tongs:snake tongs;E2:Pet carrier:animal carrier,AVAILABLE,2,gampaha;wattala
+T003,M1:Ruwan Jayasinghe:0754567890:Team Leader;M2:Amali Perera:0765678901:Rescuer,mammal,first aid;trapped rescue;animal care,E1:Pet carrier:animal carrier;E2:Rescue net:net,AVAILABLE,2,nugegoda;ragama
+T004,M1:Saman Kumara:0776789012:Team Leader,bird,first aid;trapped rescue;animal care;relocation,E1:Rope set:climbing equipment;E2:Pet carrier:animal carrier;E3:Rescue net:net,AVAILABLE,2,colombo;kandy
+T005,M1:Chamari Silva:0707890123:Team Leader,mammal;bird,first aid;trapped rescue,E1:Pet carrier:animal carrier,UNAVAILABLE,1,matara;kandy
