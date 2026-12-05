@@ -3,7 +3,7 @@ package util;
 import java.util.ArrayList;
 import java.util.List;
 
-// Small helper methods for working with text.
+// Small helper methods for working with text
 public class TextHelper {
 
     // Remove commas and line breaks so the text is safe inside a CSV line
@@ -14,7 +14,7 @@ public class TextHelper {
         return text.replace(",", " ").replace("\r", " ").replace("\n", " ").trim();
     }
 
-    // Split "a;b;c" into a list. Empty text or "none" gives an empty list.
+    // Split "a:b;c" into a list. Empty text or "none" gives an empty list
     public static List<String> splitList(String text) {
         List<String> items = new ArrayList<String>();
         if (text == null || text.trim().isEmpty() || text.trim().equalsIgnoreCase("none")) {
@@ -29,8 +29,8 @@ public class TextHelper {
         return items;
     }
 
-    // Join a list into "a;b;c". An empty list gives "none".
-    public static String joinList(List<String> items) {
+    // Join a list into "a;b;c". An empty list gives "none"
+    public static String joinList(List<?> items) {
         if (items.isEmpty()) {
             return "none";
         }
@@ -39,7 +39,7 @@ public class TextHelper {
             if (i > 0) {
                 text.append(";");
             }
-            text.append(items.get(i));
+            text.append(String.valueOf(items.get(i)));
         }
         return text.toString();
     }

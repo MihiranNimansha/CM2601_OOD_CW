@@ -12,6 +12,11 @@ import util.TextHelper;
 // One reported rescue incident
 public class RescueIncident implements Comparable<RescueIncident> {
 
+    // Limits for the details typed by the user
+    public static final int MAX_LOCATION_LENGTH = 100;
+    public static final int MAX_REQUIREMENTS_LENGTH = 100;
+    public static final int MAX_ANIMALS = 100;
+
     // Shared counter used to create the next incident ID
     private static int nextId = 1;
 
@@ -20,18 +25,18 @@ public class RescueIncident implements Comparable<RescueIncident> {
     private String location;
     private int numberOfAnimals;
     private boolean immediateDanger;
-    private String locationRisk;
+    private RiskLevel locationRisk;
     private List<String> requiredEquipment = new ArrayList<String>();
-    private List<String> requiredSkills = new ArrayList<String>();
+    private List<Skill> requiredSkills = new ArrayList<Skill>();
     private String reporterContact;
     private int priorityScore;
     private PriorityLevel priorityLevel;
     private IncidentStatus status;
     private String assignedTeamId = "";
 
-    // Constructor for a new report. The details array has 7 items:
-    // animal type, condition, location, number of animals, immediate danger (yes/no),
-    // special requirements (separated by ;) and reporter contact
+    // Constructor for a new report
+    // animal type, condition, location, number of animals, immediate danger (yes/no)
+    // special requirements and reporter contact
     public RescueIncident(String[] details) {
         setDetails(details);
         this.incidentId = createId();
@@ -60,38 +65,78 @@ public class RescueIncident implements Comparable<RescueIncident> {
         if (details == null || details.length != 7) {
             throw new InvalidInputException("An incident needs exactly 7 details");
         }
-        // the Animal constructor checks the type and the condition
-        this.animal = new Animal(details[0], details[1]);
+        // fromText checks the type and the condition
+        this.animal = new Animal(AnimalType.fromText(details[0]), AnimalCondition.fromText(details[1]));
 
+        checkLocation(details[2]);
         this.location = TextHelper.clean(details[2]);
-        if (location.isEmpty()) {
-            throw new MissingLocationException("The location is missing");
-        }
 
-        try {
-            this.numberOfAnimals = Integer.parseInt(details[3].trim());
-        } catch (NumberFormatException e) {
-            throw new InvalidInputException("Number of animals must be a whole number");
-        }
-        if (numberOfAnimals < 1) {
-            throw new InvalidInputException("Number of animals must be at least 1");
-        }
+        this.numberOfAnimals = parseNumberOfAnimals(details[3]);
 
-        String danger = details[4].trim().toLowerCase();
-        if (!danger.equals("yes") && !danger.equals("no")) {
-            throw new InvalidInputException("Immediate danger must be yes or no");
-        }
-        this.immediateDanger = danger.equals("yes");
+        checkDanger(details[4]);
+        this.immediateDanger = details[4].trim().equalsIgnoreCase("yes");
 
+        checkRequirements(details[5]);
         this.requiredEquipment = TextHelper.splitList(TextHelper.clean(details[5]));
 
+        checkContact(details[6]);
         this.reporterContact = TextHelper.clean(details[6]);
-        if (!isValidContact(reporterContact)) {
-            throw new InvalidInputException("Reporter contact must be a phone number or an email");
-        }
 
         this.locationRisk = findLocationRisk(location);
         this.requiredSkills = findRequiredSkills(animal.getCondition());
+    }
+
+    // Checks used by setDetails and by the console, so the rules are written only once
+    public static void checkLocation(String text) {
+        String clean = TextHelper.clean(text);
+        if (clean.isEmpty()) {
+            throw new MissingLocationException("The location is missing");
+        }
+        if (clean.length() > MAX_LOCATION_LENGTH) {
+            throw new InvalidInputException("The location is too long (maximum "
+                    + MAX_LOCATION_LENGTH + " characters)");
+        }
+        if (!clean.matches(".*[A-Za-z0-9].*")) {
+            throw new InvalidInputException("The location must contain letters or numbers");
+        }
+    }
+
+    // Turn the text into the number of animals (1 to 100)
+    public static int parseNumberOfAnimals(String text) {
+        int number;
+        try {
+            number = Integer.parseInt(text == null ? "" : text.trim());
+        } catch (NumberFormatException e) {
+            throw new InvalidInputException("Number of animals must be a whole number from 1 to "
+                    + MAX_ANIMALS);
+        }
+        if (number < 1 || number > MAX_ANIMALS) {
+            throw new InvalidInputException("Number of animals must be a whole number from 1 to "
+                    + MAX_ANIMALS);
+        }
+        return number;
+    }
+
+    public static void checkDanger(String text) {
+        String danger = text == null ? "" : text.trim().toLowerCase();
+        if (!danger.equals("yes") && !danger.equals("no")) {
+            throw new InvalidInputException("Immediate danger must be yes or no");
+        }
+    }
+
+    public static void checkRequirements(String text) {
+        if (text != null && text.trim().length() > MAX_REQUIREMENTS_LENGTH) {
+            throw new InvalidInputException("The special requirements are too long (maximum "
+                    + MAX_REQUIREMENTS_LENGTH + " characters)");
+        }
+    }
+
+    public static void checkContact(String text) {
+        String contact = TextHelper.clean(text);
+        if (!isValidContact(contact)) {
+            throw new InvalidInputException("Reporter contact must be a phone number "
+                    + "(9 to 12 digits) or an email");
+        }
     }
 
     // A phone number (9 to 12 digits) or a simple email address
@@ -101,34 +146,34 @@ public class RescueIncident implements Comparable<RescueIncident> {
     }
 
     // Work out the risk of the place from simple keywords
-    private static String findLocationRisk(String location) {
+    private static RiskLevel findLocationRisk(String location) {
         String text = location.toLowerCase();
         String[] high = {"road", "highway", "rail", "drain", "river", "canal", "roof", "bridge"};
         String[] medium = {"park", "garden", "tree", "school", "market"};
         for (String word : high) {
             if (text.contains(word)) {
-                return "HIGH";
+                return RiskLevel.HIGH;
             }
         }
         for (String word : medium) {
             if (text.contains(word)) {
-                return "MEDIUM";
+                return RiskLevel.MEDIUM;
             }
         }
-        return "LOW";
+        return RiskLevel.LOW;
     }
 
     // The skill a team needs depends on the animal condition
-    private static List<String> findRequiredSkills(String condition) {
-        List<String> skills = new ArrayList<String>();
-        if (condition.equals("injured")) {
-            skills.add("first aid");
-        } else if (condition.equals("trapped")) {
-            skills.add("trapped rescue");
-        } else if (condition.equals("displaced")) {
-            skills.add("relocation");
+    private static List<Skill> findRequiredSkills(AnimalCondition condition) {
+        List<Skill> skills = new ArrayList<Skill>();
+        if (condition == AnimalCondition.INJURED) {
+            skills.add(Skill.FIRST_AID);
+        } else if (condition == AnimalCondition.TRAPPED) {
+            skills.add(Skill.TRAPPED_RESCUE);
+        } else if (condition == AnimalCondition.DISPLACED) {
+            skills.add(Skill.RELOCATION);
         } else {
-            skills.add("animal care");
+            skills.add(Skill.ANIMAL_CARE);
         }
         return skills;
     }
@@ -161,7 +206,7 @@ public class RescueIncident implements Comparable<RescueIncident> {
         nextId = number;
     }
 
-    // ---- methods from the class diagram (shared data, so synchronized) ----
+    // methods from the class diagram (shared data, synchronized)
 
     public synchronized void assignTeam(RescueTeam team) {
         if (team == null) {
@@ -232,7 +277,7 @@ public class RescueIncident implements Comparable<RescueIncident> {
         return immediateDanger;
     }
 
-    public String getLocationRisk() {
+    public RiskLevel getLocationRisk() {
         return locationRisk;
     }
 
@@ -240,7 +285,7 @@ public class RescueIncident implements Comparable<RescueIncident> {
         return requiredEquipment;
     }
 
-    public List<String> getRequiredSkills() {
+    public List<Skill> getRequiredSkills() {
         return requiredSkills;
     }
 

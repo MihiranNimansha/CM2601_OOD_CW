@@ -1,45 +1,47 @@
 package service;
 
 import exceptions.InvalidPriorityException;
+import model.AnimalCondition;
 import model.PriorityLevel;
 import model.RescueIncident;
+import model.RiskLevel;
 
 // Works out the priority score and level of an incident
 public class PriorityCalculator {
 
-    // Score = condition points + danger points + animal points + location points (maximum 100)
+    // Score = condition points + danger points + animal points + location points (max 100)
     public int calculateScore(RescueIncident incident) {
         int score = 0;
 
-        // 1. animal condition
-        String condition = incident.getAnimal().getCondition();
-        if (condition.equals("injured")) {
+        // animal condition
+        AnimalCondition condition = incident.getAnimal().getCondition();
+        if (condition == AnimalCondition.INJURED) {
             score += 40;
-        } else if (condition.equals("trapped")) {
+        } else if (condition == AnimalCondition.TRAPPED) {
             score += 35;
-        } else if (condition.equals("abandoned")) {
+        } else if (condition == AnimalCondition.ABANDONED) {
             score += 20;
         } else {
             score += 15;
         }
 
-        // 2. immediate danger
+        // immediate danger
         if (incident.isImmediateDanger()) {
             score += 30;
         }
 
-        // 3. number of animals (4 points each, up to 5 animals)
+        // number of animals (4 points each, up to 5 animals)
         int animals = incident.getNumberOfAnimals();
         if (animals > 5) {
             animals = 5;
         }
         score += animals * 4;
 
-        // 4. location risk
-        String risk = incident.getLocationRisk();
-        if (risk.equals("HIGH")) {
+        // location risk
+        RiskLevel risk = incident.getLocationRisk();
+        if (risk == RiskLevel.HIGH) {
             score += 10;
-        } else if (risk.equals("MEDIUM")) {
+        } else if (risk == RiskLevel.MEDIUM) {
             score += 5;
         }
 
