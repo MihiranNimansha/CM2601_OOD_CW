@@ -13,12 +13,15 @@ import java.util.List;
 import exceptions.DuplicateIncidentException;
 import exceptions.InvalidCsvDataException;
 import exceptions.RescueException;
+import model.AnimalType;
 import model.Equipment;
 import model.IncidentStatus;
 import model.PriorityLevel;
 import model.RescueIncident;
 import model.RescueTeam;
+import model.Skill;
 import model.TeamMember;
+import model.TeamRole;
 import model.TeamStatus;
 import util.TextHelper;
 
@@ -43,11 +46,7 @@ public class FileManager {
         this.reportFile = (folder == null ? "" : folder.getPath() + File.separator) + "rescue_report.txt";
     }
 
-    public String getReportFile() {
-        return reportFile;
-    }
-
-    // ---------------- loading ----------------
+    // Loading
 
     // Read all incidents from the CSV file
     public List<RescueIncident> loadIncidents() throws IOException {
@@ -135,8 +134,9 @@ public class FileManager {
                     + c.length);
         }
         try {
-            RescueTeam team = new RescueTeam(c[0].trim(), TextHelper.splitList(c[2]),
-                    TextHelper.splitList(c[3]), Integer.parseInt(c[6].trim()));
+            RescueTeam team = new RescueTeam(c[0].trim(),
+                    AnimalType.fromTexts(TextHelper.splitList(c[2])),
+                    Skill.fromTexts(TextHelper.splitList(c[3])), Integer.parseInt(c[6].trim()));
             // members are written as id:name:contact:role
             for (String item : TextHelper.splitList(c[1])) {
                 String[] part = item.split(":");
@@ -144,7 +144,7 @@ public class FileManager {
                     throw new InvalidCsvDataException("Line " + lineNumber + ": member '" + item
                             + "' must be id:name:contact:role");
                 }
-                team.addMember(new TeamMember(part[1], part[2], part[0], part[3]));
+                team.addMember(new TeamMember(part[1], part[2], part[0], TeamRole.fromText(part[3])));
             }
             if (team.getMembers().isEmpty()) {
                 throw new InvalidCsvDataException("Line " + lineNumber + ": a team needs at least one member");
@@ -246,8 +246,8 @@ public class FileManager {
 
     // Helper methods
 
-    // Add a row to a CSV file, or replace the row with the same key.
-    // If mustBeNew is true and the key is already in the file, it is a duplicate.
+    // Add a row to a CSV file, or replace the row with the same key
+    // If mustBeNew is true and the key is already in the file, it is a duplicate
     private void writeRow(String path, String header, String key, String row, boolean mustBeNew)
             throws IOException {
         File file = new File(path);
