@@ -1,0 +1,7 @@
+animalType,condition,location,numberOfAnimals,immediateDanger,specialRequirements,reporterContact
+bird,injured,Colombo Fort Railway Station,1,yes,animal carrier,0771234000
+mammal,trapped,Nugegoda Canal Road,2,yes,net;animal carrier,0712340000
+reptile,trapped,Gampaha Garden,1,no,snake tongs,0763450000
+dragon,injured,Kandy,1,no,none,0771110000
+bird,injured,,1,yes,none,0771110001
+mammal,displaced,Wattala Market,3,no,none,0772220000
