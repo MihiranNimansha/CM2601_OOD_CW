@@ -1,6 +1,7 @@
 package model;
 
 import java.io.IOException;
+import java.util.List;
 
 import exceptions.InvalidTeamException;
 import service.IncidentManager;
@@ -24,6 +25,18 @@ public class RescueCoordinator extends Person {
         if (!registered) {
             throw new InvalidTeamException("Team ID already exists: " + team.getTeamId());
         }
+    }
+
+
+    // Find an incident by its ID
+    public RescueIncident findIncident(String id) {
+        return manager.findIncident(id);
+    }
+
+
+    // Search the teams that can handle the incident
+    public List<RescueTeam> searchAvailableTeams(RescueIncident incident) throws IOException {
+        return manager.searchAvailableTeams(incident);
     }
 
 

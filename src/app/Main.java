@@ -85,7 +85,7 @@ public class Main {
         System.out.println("0. Exit");
     }
 
-    // ---------------- Reporter ----------------
+    //  Reporter
 
     private static void reporterMenu() {
         System.out.println("--- Reporter sign in ---");
@@ -133,7 +133,7 @@ public class Main {
         System.out.println("Signed out.");
     }
 
-    // ---------------- Rescue Team Coordinator ----------------
+    //  Rescue Team Coordinator
 
     private static void coordinatorMenu() {
         Person user = coordinator;
@@ -495,8 +495,8 @@ public class Main {
     private static void assignTeam() throws IOException {
         System.out.println("--- Assign a rescue team ---");
         String id = askRequired("Incident ID (for example INC-001): ");
-        RescueIncident incident = manager.findIncident(id);
-        List<RescueTeam> suitable = manager.searchAvailableTeams(incident);
+        RescueIncident incident = coordinator.findIncident(id);
+        List<RescueTeam> suitable = coordinator.searchAvailableTeams(incident);
 
         if (suitable.isEmpty()) {
             System.out.println("No suitable team is available. The incident is now Pending Assignment.");
