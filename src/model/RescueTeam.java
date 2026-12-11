@@ -167,8 +167,8 @@ public class RescueTeam {
         }
     }
 
-    // The team reports progress
-    public void reportProgress(RescueIncident incident, IncidentStatus newStatus) {
+    // The team reports progress (the new status is already stored in the incident)
+    public void reportProgress(RescueIncident incident) {
         boolean completed = incident.isCompleted();
         if (completed) {
             releaseIncident();

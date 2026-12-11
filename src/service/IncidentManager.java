@@ -215,7 +215,7 @@ public class IncidentManager {
         RescueIncident incident = findIncident(id);
         incident.updateStatus(status);
         RescueTeam team = findTeam(incident.getAssignedTeamId());
-        team.reportProgress(incident, status);
+        team.reportProgress(incident);
         try {
             fileManager.saveStatus(incident);
             AppLogger.info("Incident " + incident.getIncidentId() + " status changed to " + status);
