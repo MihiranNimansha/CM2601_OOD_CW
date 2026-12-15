@@ -385,7 +385,7 @@ public class Main {
 
     // ---------------- actions ----------------
 
-    // Report an incident (SD1)
+    // Report an incident
     private static void reportIncident(Reporter reporter, String contact) throws IOException {
         System.out.println("--- Report an incident ---");
         String[] details = new String[7];
@@ -516,7 +516,7 @@ public class Main {
                 + incident.getIncidentId());
     }
 
-    // Update the status of an incident (SD5)
+    // Update the status of an incident
     private static void updateStatus(RescueTeam team) throws IOException {
         System.out.println("--- Update incident status ---");
         String id = askRequired("Incident ID: ");
@@ -531,7 +531,7 @@ public class Main {
         System.out.println("Incident " + id.toUpperCase() + " updated to " + status);
     }
 
-    // Generate the rescue report (SD6)
+    // Generate the rescue report
     private static void generateReport() throws IOException {
         String report = coordinator.generateReport();
         System.out.println(report);
